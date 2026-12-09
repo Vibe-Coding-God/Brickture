@@ -6,14 +6,22 @@ and makes a printable building guide.
 
 ## Start the app
 
-You need Python 3.10 or newer. In a terminal, from this folder:
+With [uv](https://docs.astral.sh/uv/), from this folder:
 
 ```
-python3 -m venv .venv
-source .venv/bin/activate          # Windows: .venv\Scripts\activate
-pip install -r requirements.txt
-streamlit run app.py
+uv run streamlit run app.py
 ```
+
+The first run creates a `.venv` with Python 3.12 (set in `.python-version`) and installs everything.
+To use another version, for example 3.15.2:
+
+```
+uv python pin 3.15.2
+uv run streamlit run app.py
+```
+
+Without uv: make a virtual environment with Python 3.12 or newer, then
+`pip install -r requirements.txt` and `streamlit run app.py`.
 
 Your browser opens the app. For a first try, click **Use a sample pile**, switch on
 **Use the sample photo**, and click **Make my mosaic**.
@@ -21,7 +29,7 @@ Your browser opens the app. For a first try, click **Use a sample pile**, switch
 ## Without the app
 
 ```
-python -m brickstash sample_photo.jpg sample_bricks.csv --width 48 --height 48 -o guide.pdf
+uv run python -m brickstash sample_photo.jpg sample_bricks.csv --width 48 --height 48 -o guide.pdf
 ```
 
 ## Your brick list
@@ -63,7 +71,7 @@ A 48x48 picture has up to about a million placements, so it is solved in three s
 | `brickstash/guide.py` | PDF guide |
 | `brickstash/inventory.py` | Brick list files |
 | `brickstash/catalog.py` | Plate sizes and colors |
-| `tests/` | Run with `pip install pytest pypdfium2`, then `pytest` |
+| `tests/` | Run with `uv run pytest` |
 
 ## Known limits
 
