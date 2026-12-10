@@ -4,4 +4,4 @@ pandas>=2.0
 pillow>=10.1
 reportlab>=4.0
 scipy>=1.11
-streamlit>=1.50
+streamlit>=1.68,<1.69

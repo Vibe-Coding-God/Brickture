@@ -27,13 +27,29 @@ def load_photo(file):
     return img
 
 
-def crop_to(img, rows, cols, zoom=1.0, cx=0.5, cy=0.5):
-    """Crop to the mosaic's shape. zoom >= 1; cx, cy in 0..1 slide the crop window."""
+def reshape_box(box, ratio):
+    """A crop box like `box` but with width / height = ratio (in fractions of the photo): the same
+    middle and about the same area, as far as the photo allows."""
+    x, y, w, h = box
+    area = w * h
+    nw, nh = (area * ratio) ** 0.5, (area / ratio) ** 0.5
+    shrink = min(1.0, 1 / nw, 1 / nh)
+    nw, nh = nw * shrink, nh * shrink
+    return (min(max(0.0, x + w / 2 - nw / 2), 1 - nw), min(max(0.0, y + h / 2 - nh / 2), 1 - nh), nw, nh)
+
+
+def crop_to(img, rows, cols, box=None):
+    """Crop to the mosaic's shape. `box` = (left, top, width, height) as fractions of the photo;
+    without it, the largest centered crop."""
     w, h = img.size
-    scale = min(w / cols, h / rows) / max(zoom, 1.0)
-    cw, ch = cols * scale, rows * scale
-    x, y = (w - cw) * cx, (h - ch) * cy
-    return img.crop((round(x), round(y), round(x + cw), round(y + ch)))
+    if box is None:
+        scale = min(w / cols, h / rows)
+        cw, ch = cols * scale, rows * scale
+        x, y = (w - cw) / 2, (h - ch) / 2
+    else:
+        x, y, cw, ch = box[0] * w, box[1] * h, box[2] * w, box[3] * h
+    x, y = max(0, round(x)), max(0, round(y))
+    return img.crop((x, y, max(x + 1, min(w, round(x + cw))), max(y + 1, min(h, round(y + ch)))))
 
 
 def to_grid(img, rows, cols, brightness=1.0, contrast=1.0, saturation=1.0):
