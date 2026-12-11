@@ -26,21 +26,6 @@ Without uv: make a virtual environment with Python 3.12 or newer, then
 Your browser opens the app, in five steps: **Photo, Pieces, Size, Make, Build**. For a first try, click
 **Try an example**, then **Next: Make**, then **Make my mosaic**. Switch between English and 中文 at the top right.
 
-## Put it online
-
-It runs as it is on [Streamlit Community Cloud](https://share.streamlit.io), which is free:
-
-1. Put this whole folder in a GitHub repository. Include `.streamlit` and `.python-version`: names that
-   start with a dot are hidden in Finder (press Cmd+Shift+. to see them).
-2. On Streamlit Community Cloud, click **Create app**, choose the repository, and set the main file to `app.py`.
-3. Under **Advanced settings**, choose Python 3.12. Then click **Deploy**.
-
-On any other server: `uv run streamlit run app.py --server.port 8080 --server.headless true`.
-
-It used about 330 MB of memory in a test with one person making a 48x48 mosaic. A search keeps one to two
-processor cores busy, so several people searching at once will slow each other down. Photos and brick lists
-stay in memory while the page is open and are never saved on the server. A search stops by itself 5 minutes
-after its page is closed.
 
 ## Without the app
 
